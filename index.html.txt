@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Laiptai ir Turėklai | Gamyba ir Apdaila</title>
+<title>VC Life TLT | Laiptai ir Turėklai – Gamyba ir Apdaila</title>
 <style>
 :root{--dark:#1c1e21;--darker:#141517;--light:#f8f9fa;--txt:#22252a;--muted:#6c757d;--acc:#c59b5f;--acc2:#b0864a;--brd:#e2e8f0}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,Arial,sans-serif}
 html{scroll-behavior:smooth}
 body{color:var(--txt);line-height:1.6;background:#fff}
 header{background:var(--dark);color:#f1f3f5;padding:1rem 5%;position:sticky;top:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.3)}
-.logo{font-size:1.35rem;font-weight:700;letter-spacing:1px;color:var(--acc);text-transform:uppercase;text-decoration:none}
+.logo{font-size:1.35rem;font-weight:700;letter-spacing:.5px;color:var(--acc);text-decoration:none}
 nav ul{list-style:none;display:flex;gap:1.4rem}
 nav a{color:#f1f3f5;text-decoration:none;font-size:.92rem;transition:.3s}
 nav a:hover{color:var(--acc)}
@@ -68,9 +68,10 @@ nav ul.show{display:flex}
 }
 </style>
 </head>
+
 <body>
 <header>
-<a href="#" class="logo">STAIRCRAFT</a>
+<a href="#" class="logo">VC Life TLT</a>
 <nav><ul id="menu">
 <li><a href="#services" data-i="ns" onclick="togM()">Paslaugos</a></li>
 <li><a href="#materials" data-i="nm" onclick="togM()">Medžiagos ir apdaila</a></li>
@@ -126,6 +127,7 @@ nav ul.show{display:flex}
 </div>
 <p class="pnote" data-i="pn">* Pateiktos kainos yra preliminarios (standartiniam 15–17 pakopų aukščiui). Nemokamai apskaičiuojame sąmatą pagal jūsų brėžinius ar nuotraukas.</p>
 </section>
+
 <section id="portfolio" class="alt">
 <h2 class="stitle" data-i="gt">Atlikti darbai</h2>
 <p class="ssub" data-i="gs">Keletas mūsų įgyvendintų projektų pavyzdžių.</p>
@@ -152,7 +154,7 @@ nav ul.show{display:flex}
 <div class="ccont">
 <div class="cinfo">
 <p><strong data-i="cpl">Telefonas:</strong> <a href="tel:+37060000000">+370 600 00000</a></p>
-<p><strong data-i="cel">El. paštas:</strong> <a href="mailto:info@jusudomenas.lt">info@jusudomenas.lt</a></p>
+<p><strong data-i="cel">El. paštas:</strong> <a href="mailto:info@vclifet.lt">info@vclifet.lt</a></p>
 <p><strong data-i="cll">Veiklos zona:</strong> <span data-i="clv">Vilnius ir visa Lietuva</span></p>
 <p><strong data-i="chl">Darbo laikas:</strong> I–V 08:00 – 18:00</p>
 </div>
@@ -170,7 +172,7 @@ nav ul.show{display:flex}
 <a href="viber://chat?number=%2B37060000000" class="mbtn vb">Viber</a>
 </div>
 
-<footer><p>© 2026 STAIRCRAFT. <span data-i="fr">Visos teisės saugomos.</span></p></footer>
+<footer><p>© 2026 VC Life TLT. <span data-i="fr">Visos teisės saugomos.</span></p></footer>
 
 <script>
 const tr={
