@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laiptai ir Tureklai | Gamyba ir Apdaila</title>
+    <style>
+        :root {
+            --bg-dark: #1c1e21;
+            --bg-darker: #141517;
+            --bg-light: #f8f9fa;
+            --text-dark: #22252a;
+            --text-light: #f1f3f5;
+            --text-muted: #6c757d;
+            --accent: #c59b5f;
+            --accent-hover: #b0864a;
+            --border-color: #e2e8f0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { color: var(--text-dark); line-height: 1.6; background-color: #ffffff; }
+        header {
+            background-color: var(--bg-dark); color: var(--text-light); padding: 1rem 5%;
+            position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between;
+            align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .logo { font-size: 1.35rem; font-weight: 700; letter-spacing: 1px; color: var(--accent); text-transform: uppercase; text-decoration: none; }
+        nav ul { list-style: none; display: flex; gap: 1.5rem; }
+        nav a { color: var(--text-light); text-decoration: none; font-size: 0.92rem; transition: color 0.3s; }
+        nav a:hover { color: var(--accent); }
+        .header-controls { display: flex; align-items: center; gap: 0.8rem; }
+        .lang-switch { display: flex; gap: 0.35rem; }
+        .lang-btn {
+            background: transparent; border: 1px solid #495057; color: var(--text-light);
+            padding: 0.28rem 0.55rem; cursor: pointer; font-size: 0.82rem; border-radius: 4px;
+        }
+        .lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+        .menu-toggle { display: none; background: none; border: 1px solid #495057; color: #fff; font-size: 1.2rem; padding: 0.2rem 0.55rem; border-radius: 4px; cursor: pointer; }
+        .hero {
+            background: linear-gradient(rgba(28, 30, 33, 0.8), rgba(28, 30, 33, 0.88)),
+                        url('https://unsplash.com') center/cover no-repeat;
+            color: var(--text-light); padding: 6.5rem 5%; text-align: center; min-height: 75vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        .hero h1 { font-size: 2.6rem; max-width: 850px; margin-bottom: 1.2rem; line-height: 1.2; }
+        .hero p { font-size: 1.15rem; max-width: 680px; color: #d1d5db; margin-bottom: 2.2rem; }
+        .btn {
+            display: inline-block; background-color: var(--accent); color: #fff; padding: 0.9rem 2.2rem;
+            text-decoration: none; border-radius: 5px; font-weight: 600; font-size: 1rem; border: none; cursor: pointer;
+        }
+        .btn:hover { background-color: var(--accent-hover); }
+        section { padding: 4.8rem 5%; }
+        .bg-alt { background-color: var(--bg-light); }
+        .section-title { text-align: center; font-size: 2rem; margin-bottom: 0.7rem; color: var(--text-dark); }
+        .section-subtitle { text-align: center; color: var(--text-muted); max-width: 650px; margin: 0 auto 3.2rem auto; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
+        .card { background: #ffffff; padding: 2rem; border-radius: 8px; border-top: 4px solid var(--accent); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .bg-white-card { background: var(--bg-light); }
+        .card h3 { font-size: 1.28rem; margin-bottom: 0.9rem; color: var(--text-dark); }
+        .card p { color: var(--text-muted); font-size: 0.95rem; }
+        .mat-tag {
+            display: inline-block; background: rgba(197, 155, 95, 0.15); color: #967038;
+            font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 4px; margin-bottom: 0.8rem; text-transform: uppercase;
+        }
+        .price-card {
+            background: #fff; border: 1px solid var(--border-color); border-radius: 8px; padding: 2.2rem 1.8rem;
+            text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .price-card.featured { border: 2px solid var(--accent); }
+        .price-amount { font-size: 2rem; font-weight: 700; color: var(--accent); margin: 1rem 0; }
+        .price-list { list-style: none; margin: 1.2rem 0 1.8rem 0; color: var(--text-muted); font-size: 0.92rem; text-align: left; }
+        .price-list li { padding: 0.45rem 0; border-bottom: 1px solid #f1f3f5; }
+        .price-list li::before { content: "? "; color: var(--accent); font-weight: bold; }
+        .price-note { text-align: center; font-size: 0.88rem; color: var(--text-muted); margin-top: 2rem; }
+        .gallery-item { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+        .gallery-img { width: 100%; height: 240px; object-fit: cover; display: block; background-color: #dee2e6; }
+        .gallery-caption { padding: 1.2rem; font-weight: 600; font-size: 1rem; }
+        .adv-item { text-align: center; padding: 1.5rem; }
+        .feature-num { font-size: 2.2rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem; }
+        .contact { background-color: var(--bg-dark); color: var(--text-light); }
+        .contact .section-title { color: var(--text-light); }
+        .contact .section-subtitle { color: #adb5bd; }
+        .contact-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; max-width: 1100px; margin: 0 auto; }
+        .contact-info p { margin-bottom: 1rem; font-size: 1.05rem; }
+        .contact-info strong { color: var(--accent); }
+        .contact-info a { color: var(--text-light); text-decoration: none; }
+        .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+        .contact-form input, .contact-form textarea {
+            padding: 0.9rem; border-radius: 5px; border: 1px solid #495057; background: #2b2e33; color: #fff; font-size: 1rem;
+        }
+        .floating-messengers { position: fixed; bottom: 22px; right: 22px; display: flex; flex-direction: column; gap: 10px; z-index: 999; }
+        .msg-btn {
+            display: flex; align-items: center; justify-content: center; padding: 0.75rem 1.1rem;
+            border-radius: 50px; color: #fff; font-weight: 600; font-size: 0.9rem; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        }
+        .msg-whatsapp { background-color: #25D366; }
+        .msg-viber { background-color: #7360f2; }
+        footer { background: var(--bg-darker); color: #6c757d; text-align: center; padding: 1.5rem; font-size: 0.9rem; }
+        @media (max-width: 900px) {
+            nav ul {
+                display: none; flex-direction: column; position: absolute; top: 100%; left: 0;
+                width: 100%; background: var(--bg-dark); padding: 1.2rem 5%; gap: 1rem; border-top: 1px solid #2b2e33;
+            }
+            nav ul.show { display: flex; }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head><body>
+    <header>
+        <a href="#" class="logo">STAIRCRAFT</a>
+        <nav>
+            <ul id="nav-menu">
+                <li><a href="#services" data-i18n="nav_services" onclick="toggleMenu()">Paslaugos</a></li>
+                <li><a href="#materials" data-i18n="nav_materials" onclick="toggleMenu()">Medžiagos ir apdaila</a></li>
+                <li><a href="#prices" data-i18n="nav_prices" onclick="toggleMenu()">Kainos</a></li>
+                <li><a href="#portfolio" data-i18n="nav_portfolio" onclick="toggleMenu()">Darbu galerija</a></li>
+                <li><a href="#about" data-i18n="nav_about" onclick="toggleMenu()">Privalumai</a></li>
+                <li><a href="#contact" data-i18n="nav_contact" onclick="toggleMenu()">Kontaktai</a></li>
+            </ul>
+        </nav>
+        <div class="header-controls">
+            <div class="lang-switch">
+                <button class="lang-btn active" onclick="setLang('lt')">LT</button>
+                <button class="lang-btn" onclick="setLang('ru')">RU</button>
+                <button class="lang-btn" onclick="setLang('en')">EN</button>
+            </div>
+            <button class="menu-toggle" onclick="toggleMenu()">?</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1 data-i18n="hero_title">Individualiu laiptu ir tureklu gamyba bei apdaila</h1>
+        <p data-i18n="hero_desc">Projektuojame, gaminame ir montuojame ilgaamžius medinius, metalinius ir stiklinius laiptus bei tureklus visoje Lietuvoje.</p>
+        <a href="#contact" class="btn" data-i18n="hero_btn">Gauti nemokama konsultacija</a>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title" data-i18n="srv_title">Musu paslaugos</h2>
+        <p class="section-subtitle" data-i18n="srv_sub">Pilnas darbu ciklas: nuo tiksliu matavimu ir 3D projekto iki galutines apdailos.</p>
+        <div class="grid-3">
+            <div class="card bg-white-card">
+                <h3 data-i18n="srv1_t">Laiptu gamyba</h3>
+                <p data-i18n="srv1_d">Gaminame laiptus ant metalinio karkaso, masyvo (ažuolo, uosio) laiptus, konsolinius bei modulinius sprendimus moderniam ir klasikiniam interjerui.</p>
+            </div>
+            <div class="card bg-white-card">
+                <h3 data-i18n="srv2_t">Tureklu gamyba</h3>
+                <p data-i18n="srv2_d">Nerudijancio plieno, juodojo metalo, grudinto stiklo bei mediniai tureklai laiptams, balkonams ir terasoms.</p>
+            </div>
+            <div class="card bg-white-card">
+                <h3 data-i18n="srv3_t">Laiptu apdaila ir atnaujinimas</h3>
+                <p data-i18n="srv3_d">Betoniniu laiptu apkalimas medžiu, pakopu šlifavimas, beicavimas, alyvavimas, lakavimas ir senu laiptu restauracija.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="materials" class="bg-alt">
+        <h2 class="section-title" data-i18n="mat_title">Medžiagos ir apdailos budai</h2>
+        <p class="section-subtitle" data-i18n="mat_sub">Atrenkame tik patikimas medžiagas ir ilgaamžes dangas, atsparias kasdieniam devejimuisi.</p>
+        <div class="grid-4">
+            <div class="card">
+                <span class="mat-tag" data-i18n="mat1_tag">Mediena</span>
+                <h3 data-i18n="mat1_t">Ažuolas ir uosis</h3>
+                <p data-i18n="mat1_d">Naudojame aukšciausios rušies klijuota arba vientisa kietmedžio masyva (8–10 % dregnumo), kuris nesikraipo ir tarnauja dešimtmecius.</p>
+            </div>
+            <div class="card">
+                <span class="mat-tag" data-i18n="mat2_tag">Apdaila</span>
+                <h3 data-i18n="mat2_t">Alyvavimas ir lakavimas</h3>
+                <p data-i18n="mat2_d">Dengiame vokiška alyva su kietuoju vašku (Osmo, Saicos) arba atspariu poliuretano laku. Galimas tonavimas bet kokiu atspalviu.</p>
+            </div>
+            <div class="card">
+                <span class="mat-tag" data-i18n="mat3_tag">Metalas</span>
+                <h3 data-i18n="mat3_t">Plienas ir dažymas</h3>
+                <p data-i18n="mat3_d">Konstrukciniu karkasu ir tureklu gamyba iš juodojo arba nerudijancio plieno. Dažome milteliniu budu pagal RAL palete.</p>
+            </div>
+            <div class="card">
+                <span class="mat-tag" data-i18n="mat4_tag">Stiklas</span>
+                <h3 data-i18n="mat4_t">Grudintas stiklas</h3>
+                <p data-i18n="mat4_d">8–12 mm storio grudintas arba laminuotas (Tripleks) saugus stiklas: skaidrus, matinis arba tonuotas (bronzos, grafito).</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="prices">
+        <h2 class="section-title" data-i18n="prc_title">Orientacines kainos</h2>
+        <p class="section-subtitle" data-i18n="prc_sub">Tiksli kaina priklauso nuo konstrukcijos sudetingumo, pasirinktu medžiagu ir apdailos.</p>
+        <div class="grid-3">
+            <div class="price-card">
+                <div>
+                    <h3 data-i18n="prc1_t">Tureklu gamyba</h3>
+                    <div class="price-amount" data-i18n="prc1_val">nuo 120 € / m</div>
+                    <ul class="price-list">
+                        <li data-i18n="prc1_l1">Juodojo metalo arba nerudijancio plieno</li>
+                        <li data-i18n="prc1_l2">Miltelinis dažymas pagal RAL</li>
+                        <li data-i18n="prc1_l3">Stiklo tureklai – nuo 190 € / m</li>
+                        <li data-i18n="prc1_l4">Montavimo darbai iskaiciuoti</li>
+                    </ul>
+                </div>
+                <a href="#contact" class="btn" data-i18n="prc_btn">Skaiciuoti tiksliai</a>
+            </div>
+            <div class="price-card featured">
+                <div>
+                    <h3 data-i18n="prc2_t">Betoniniu laiptu apdaila</h3>
+                    <div class="price-amount" data-i18n="prc2_val">nuo 1 600 €</div>
+                    <ul class="price-list">
+                        <li data-i18n="prc2_l1">Ažuolo arba uosio pakopos (40 mm)</li>
+                        <li data-i18n="prc2_l2">Šlifavimas, beicavimas, alyvavimas</li>
+                        <li data-i18n="prc2_l3">Pakopu ir popakopiu montavimas</li>
+                        <li data-i18n="prc2_l4">Tikslus lazeriniai matavimai</li>
+                    </ul>
+                </div>
+                <a href="#contact" class="btn" data-i18n="prc_btn">Skaiciuoti tiksliai</a>
+            </div>
+            <div class="price-card">
+                <div>
+                    <h3 data-i18n="prc3_t">Laiptai ant metalo karkaso</h3>
+                    <div class="price-amount" data-i18n="prc3_val">nuo 2 800 €</div>
+                    <ul class="price-list">
+                        <li data-i18n="prc3_l1">3D projektavimas ir brežiniai</li>
+                        <li data-i18n="prc3_l2">Tvirtas dažytas metalo karkasas</li>
+                        <li data-i18n="prc3_l3">Kietmedžio pakopos su apdaila</li>
+                        <li data-i18n="prc3_l4">Pilnas pagaminimas ir sumontavimas</li>
+                    </ul>
+                </div>
+                <a href="#contact" class="btn" data-i18n="prc_btn">Skaiciuoti tiksliai</a>
+            </div>
+        </div>
+        <p class="price-note" data-i18n="prc_note">* Pateiktos kainos yra preliminarios (standartiniam 15–17 pakopu aukšciui). Nemokamai apskaiciuojame samata pagal jusu brežinius ar nuotraukas.</p>
+    </section>
+
+    <section id="portfolio" class="bg-alt">
+        <h2 class="section-title" data-i18n="port_title">Atlikti darbai</h2>
+        <p class="section-subtitle" data-i18n="port_sub">Keletas musu igyvendintu projektu pavyzdžiu.</p>
+        <div class="grid-3">
+            <div class="gallery-item">
+                <img class="gallery-img" src="https://unsplash.com" alt="Laiptai 1">
+                <div class="gallery-caption" data-i18n="port_1">Ažuoliniai laiptai ant metalines konstrukcijos</div>
+            </div>
+            <div class="gallery-item">
+                <img class="gallery-img" src="https://unsplash.com" alt="Tureklai 2">
+                <div class="gallery-caption" data-i18n="port_2">Grudinto stiklo ir metalo tureklai</div>
+            </div>
+            <div class="gallery-item">
+                <img class="gallery-img" src="https://unsplash.com" alt="Apdaila 3">
+                <div class="gallery-caption" data-i18n="port_3">Betoniniu laiptu apdaila uosio pakopomis</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title" data-i18n="adv_title">Kodel verta rinktis mus</h2>
+        <p class="section-subtitle" data-i18n="adv_sub">Kokybe ir tikslumas kiekviename etape.</p>
+        <div class="grid-3">
+            <div class="adv-item">
+                <div class="feature-num">01</div>
+                <h3 data-i18n="adv1_t">Tikslus matavimai</h3>
+                <p data-i18n="adv1_d">Atvykstame i objekta, išmatuojame lazeriu ir paruošiame tikslius gamybos brežinius.</p>
+            </div>
+            <div class="adv-item">
+                <div class="feature-num">02</div>
+                <h3 data-i18n="adv2_t">Kokybiškos medžiagos</h3>
+                <p data-i18n="adv2_d">Naudojame tik kruopšciai išdžiovinta kietmedi, sertifikuota metala ir profesionalias dangas.</p>
+            </div>
+            <div class="adv-item">
+                <div class="feature-num">03</div>
+                <h3 data-i18n="adv3_t">Garantija darbams</h3>
+                <p data-i18n="adv3_d">Suteikiame garantija tiek laikanciosioms konstrukcijoms, tiek apdailos dangoms bei montavimui.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="section-title" data-i18n="cnt_title">Susisiekite su mumis</h2>
+```html
+    <script>
+        const translations = {
+            lt: {
+                nav_services: "Paslaugos", nav_materials: "Medžiagos ir apdaila", nav_prices: "Kainos",
+                nav_portfolio: "Darbu galerija", nav_about: "Privalumai", nav_contact: "Kontaktai",
+                hero_title: "Individualiu laiptu ir tureklu gamyba bei apdaila",
+                hero_desc: "Projektuojame, gaminame ir montuojame ilgaamžius medinius, metalinius ir stiklinius laiptus bei tureklus visoje Lietuvoje.",
+                hero_btn: "Gauti nemokama konsultacija",
+                srv_title: "Musu paslaugos", srv_sub: "Pilnas darbu ciklas: nuo tiksliu matavimu ir 3D projekto iki galutines apdailos.",
+                srv1_t: "Laiptu gamyba", srv1_d: "Gaminame laiptus ant metalinio karkaso, masyvo (ažuolo, uosio) laiptus, konsolinius bei modulinius sprendimus moderniam ir klasikiniam interjerui.",
+                srv2_t: "Tureklu gamyba", srv2_d: "Nerudijancio plieno, juodojo metalo, grudinto stiklo bei mediniai tureklai laiptams, balkonams ir terasoms.",
+                srv3_t: "Laiptu apdaila ir atnaujinimas", srv3_d: "Betoniniu laiptu apkalimas medžiu, pakopu šlifavimas, beicavimas, alyvavimas, lakavimas ir senu laiptu restauracija.",
+                mat_title: "Medžiagos ir apdailos budai", mat_sub: "Atrenkame tik patikimas medžiagas ir ilgaamžes dangas, atsparias kasdieniam devejimuisi.",
+                mat1_tag: "Mediena", mat1_t: "Ažuolas ir uosis", mat1_d: "Naudojame aukšciausios rušies klijuota arba vientisa kietmedžio masyva (8–10 % dregnumo), kuris nesikraipo ir tarnauja dešimtmecius.",
+                mat2_tag: "Apdaila", mat2_t: "Alyvavimas ir lakavimas", mat2_d: "Dengiame vokiška alyva su kietuoju vašku (Osmo, Saicos) arba atspariu poliuretano laku. Galimas tonavimas bet kokiu atspalviu.",
+                mat3_tag: "Metalas", mat3_t: "Plienas ir dažymas", mat3_d: "Konstrukciniu karkasu ir tureklu gamyba iš juodojo arba nerudijancio plieno. Dažome milteliniu budu pagal RAL palete.",
+                mat4_tag: "Stiklas", mat4_t: "Grudintas stiklas", mat4_d: "8–12 mm storio grudintas arba laminuotas (Tripleks) saugus stiklas: skaidrus, matinis arba tonuotas (bronzos, grafito).",
+                prc_title: "Orientacines kainos", prc_sub: "Tiksli kaina priklauso nuo konstrukcijos sudetingumo, pasirinktu medžiagu ir apdailos.",
+                prc1_t: "Tureklu gamyba", prc1_val: "nuo 120 € / m", prc1_l1: "Juodojo metalo arba nerudijancio plieno", prc1_l2: "Miltelinis dažymas pagal RAL", prc1_l3: "Stiklo tureklai – nuo 190 € / m", prc1_l4: "Montavimo darbai iskaiciuoti",
+                prc2_t: "Betoniniu laiptu apdaila", prc2_val: "nuo 1 600 €", prc2_l1: "Ažuolo arba uosio pakopos (40 mm)", prc2_l2: "Šlifavimas, beicavimas, alyvavimas", prc2_l3: "Pakopu ir popakopiu montavimas", prc2_l4: "Tikslus lazeriniai matavimai",
+                prc3_t: "Laiptai ant metalo karkaso", prc3_val: "nuo 2 800 €", prc3_l1: "3D projektavimas ir brežiniai", prc3_l2: "Tvirtas dažytas metalo karkasas", prc3_l3: "Kietmedžio pakopos su apdaila", prc3_l4: "Pilnas pagaminimas ir sumontavimas",
+                prc_btn: "Skaiciuoti tiksliai", prc_note: "* Pateiktos kainos yra preliminarios (standartiniam 15–17 pakopu aukšciui). Nemokamai apskaiciuojame samata pagal jusu brežinius ar nuotraukas.",
+                port_title: "Atlikti darbai", port_sub: "Keletas musu igyvendintu projektu pavyzdžiu.",
+                port_1: "Ažuoliniai laiptai ant metalines konstrukcijos", port_2: "Grudinto stiklo ir metalo tureklai", port_3: "Betoniniu laiptu apdaila uosio pakopomis",
+                adv_title: "Kodel verta rinktis mus", adv_sub: "Kokybe ir tikslumas kiekviename etape.",
+                adv1_t: "Tikslus matavimai", adv1_d: "Atvykstame i objekta, išmatuojame lazeriu ir paruošiame tikslius gamybos brežinius.",
+                adv2_t: "Kokybiškos medžiagos", adv2_d: "Naudojame tik kruopšciai išdžiovinta kietmedi, sertifikuota metala ir profesionalias dangas.",
+                adv3_t: "Garantija darbams", adv3_d: "Suteikiame garantija tiek laikanciosioms konstrukcijoms, tiek apdailos dangoms bei montavimui.",
+                cnt_title: "Susisiekite su mumis", cnt_sub: "Palikite užklausa arba parašykite i WhatsApp / Viber – paskaiciuosime preliminaria kaina.",
+                cnt_phone_lbl: "Telefonas:", cnt_email_lbl: "El. paštas:", cnt_loc_lbl: "Veiklos zona:", cnt_loc_val: "Vilnius ir visa Lietuva", cnt_hours_lbl: "Darbo laikas:",
+                ph_name: "Jusu vardas", ph_phone: "Telefono numeris", ph_msg: "Trumpai aprašykite, kokiu laiptu ar tureklu ieškote...",
+                cnt_btn: "Siusti užklausa", footer_rights: "Visos teises saugomos."
+            },
+            ru: {
+                nav_services: "??????", nav_materials: "????????? ? ???????", nav_prices: "????",
+                nav_portfolio: "??????? ?????", nav_about: "????????????", nav_contact: "????????",
+                hero_title: "???????????? ? ??????? ??????? ? ????? ?? ?????",
+                hero_desc: "???????????, ????????????? ? ????????? ??????????? ??????????, ????????????? ? ?????????? ???????? ? ?????????? ?? ???? ?????.",
+                hero_btn: "???????? ?????????? ????????????",
+                srv_title: "???? ??????", srv_sub: "?????? ???? ?????: ?? ?????? ??????? ? 3D-??????? ?? ???????? ???????.",
+                srv1_t: "???????????? ???????", srv1_d: "?????????? ???????? ?? ??????????????, ???????? ?? ??????? (???, ?????), ?????????? ? ????????? ??????? ??? ?????? ?????????.",
+                srv2_t: "???????????? ????? ? ??????????", srv2_d: "?????? ?? ??????????? ?????, ??????? ???????, ??????????? ?????? ? ?????? ??? ???????, ???????? ? ??????.",
+                srv3_t: "??????? ? ??????????? ???????", srv3_d: "??????? ???????? ??????? ???????, ????????, ?????????, ???????? ?????? ? ?????, ?????????? ?????? ????????.",
+                mat_title: "????????? ? ???? ???????", mat_sub: "?????????? ?????? ??????????? ????????? ? ????????????? ???????? ??? ?????????? ????????.",
+                mat1_tag: "?????????", mat1_t: "??? ? ?????", mat1_d: "?????????? ??????????????? ? ????????? ?????? ??????? ????? (????????? 8–10 %), ??????? ?? ????????????? ? ?????? ?????????????.",
+                mat2_tag: "????????", mat2_t: "?????-???? ? ???", mat2_d: "????????? ???????? ?????? ? ??????? ?????? (Osmo, Saicos) ??? ????????????? ?????????????? ?????. ????????? ? ????? ???????.",
+                mat3_tag: "??????", mat3_t: "????? ? ????????", mat3_d: "???????????? ???????? ? ?????????? ?? ?????? ??? ??????????? ?????. ?????????? ???????? ? ????? ???? ?? ???????? RAL.",
+                mat4_tag: "??????", mat4_t: "?????????? ??????", mat4_d: "?????????? ?????????? ?????? ??? ???????? ???????? 8–12 ??: ??????????, ??????? ??? ???????????? (??????, ??????).",
+                prc_title: "??????????????? ????", prc_sub: "?????? ????????? ??????? ?? ????????? ???????????, ????????? ?????????? ? ???? ???????.",
+                prc1_t: "???????????? ?????", prc1_val: "?? 120 € / ?", prc1_l1: "?????? ?????? ??? ??????????? ?????", prc1_l2: "?????????? ???????? ?? RAL", prc1_l3: "?????????? ?????????? — ?? 190 € / ?", prc1_l4: "????????? ?????? ????????",
+                prc2_t: "??????? ???????? ???????", prc2_val: "?? 1 600 €", prc2_l1: "??????? ?? ???? ??? ????? (40 ??)", prc2_l2: "????????, ?????????, ???????? ??????", prc2_l3: "?????? ???????? ? ????????????", prc2_l4: "?????? ???????? ??????",
+                prc3_t: "???????? ?? ??????????????", prc3_val: "?? 2 800 €", prc3_l1: "3D-?????????????? ? ???????", prc3_l2: "??????? ?????????? ?????????????", prc3_l3: "??????? ?? ??????? ? ???????? ????????", prc3_l4: "?????? ???????????? ? ??????",
+                prc_btn: "?????????? ?????", prc_note: "* ??????? ??????????????? ???? (??? ??????????? ???????? ?? 15–17 ????????). ????????? ?????????? ????? ?? ????? ???????? ??? ????.",
+                port_title: "??????????? ??????", port_sub: "??????? ????????? ????????????? ???? ????????.",
+                port_1: "??????? ???????? ?? ????????????? ???????", port_2: "?????????? ?? ??????????? ?????? ? ???????", port_3: "??????? ???????? ???????? ????????? ?? ?????",
+                adv_title: "?????? ???????? ???", adv_sub: "???????? ? ???????? ?? ?????? ????? ??????.",
+                adv1_t: "?????? ??????", adv1_d: "???????? ?? ??????, ?????????? ???????? ?????? ? ??????? ?????? ??????? ???????.",
+                adv2_t: "???????????? ?????????", adv2_d: "?????????? ?????? ????????? ?????????? ??????? ?????????, ????????????????? ?????? ? ???????????????? ????.",
+                adv3_t: "???????? ?? ??????", adv3_d: "????????????? ???????? ??? ?? ??????? ???????????, ??? ? ?? ???????? ???????? ? ??????.",
+                cnt_title: "????????? ? ????", cnt_sub: "???????? ?????? ??? ???????? ? WhatsApp / Viber — ?? ?????????? ??????????????? ?????????.",
+                cnt_phone_lbl: "???????:", cnt_email_lbl: "??. ?????:", cnt_loc_lbl: "?????? ??????:", cnt_loc_val: "??????? ? ??? ?????", cnt_hours_lbl: "????? ??????:",
+                ph_name: "???? ???", ph_phone: "????? ????????", ph_msg: "?????? ???????, ????? ???????? ??? ?????? ??? ?????...",
+                cnt_btn: "????????? ??????", footer_rights: "??? ????? ????????."
+            },
+            en: {
+                nav_services: "Services", nav_materials: "Materials & Finishes", nav_prices: "Pricing",
+                nav_portfolio: "Portfolio", nav_about: "Advantages", nav_contact: "Contacts",
+                hero_title: "Custom Stairs & Railings Manufacturing and Finishing",
+                hero_desc: "We design, manufacture, and install durable wooden, metal, and glass staircases and railings across Lithuania.",
+                hero_btn: "Get a Free Consultation",
